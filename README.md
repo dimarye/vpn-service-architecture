@@ -15,26 +15,211 @@
     </a>
 </p>
 
-# Attention ⚠️
+## 🚀 Overview
 
-This project is in the testing and development stage. The code may undergo major changes during this phase, so use it at your own risk.
+PasarGuard Node is a high-performance, secure, and scalable VPN node implementation designed for building distributed VPN networks. It provides a robust foundation for creating private, secure, and high-speed VPN connections across multiple geographic regions.
 
-## Table of Contents
+## 🌟 Key Features
 
--   [Overview](#overview)
-    -   [Why Use PasarGuard Node?](#why-use-the-PasarGuard-node)
-    -   [Supported Cores](#supported-cores)
--   [Documentation](#documentation)
-    -   [Installation](#installation)
-    -   [Configuration](#configuration)
-    -   [SSL Configuration](#ssl-configuration)
-    -   [API](#api)
-        -   [Data Structure](#data-structure)
-        -   [Methods](#methods)
--   [Official library](#official-library)
-    -   [Go](#go)
-    -   [Python](#python)
--   [Donation](#donation)
+### 🔐 Security First
+- **End-to-End Encryption**: Built on WireGuard® for state-of-the-art security
+- **JWT Authentication**: Secure token-based authentication with short-lived access tokens
+- **Session Management**: Redis-backed session storage with configurable TTL
+- **Rate Limiting**: Built-in protection against abuse and DDoS attacks
+
+### ⚡ Performance
+- **High Throughput**: Optimized for high-speed data transfer
+- **Low Latency**: Efficient routing and connection handling
+- **Resource Efficient**: Minimal memory and CPU footprint
+
+### 🌐 Scalability
+- **Distributed Architecture**: Deploy nodes across multiple regions
+- **Horizontal Scaling**: Add more nodes to handle increased load
+- **Load Balancing**: Automatic traffic distribution across nodes
+
+### 📊 Monitoring & Management
+- **Real-time Metrics**: Track usage and performance
+- **Session Tracking**: Monitor active connections
+- **Health Checks**: Automated node health monitoring
+
+## 🛠️ Prerequisites
+
+- **Go 1.20+** - [Download](https://golang.org/dl/)
+- **Redis 6.0+** - [Download](https://redis.io/download)
+- **PostgreSQL 13+** - [Download](https://www.postgresql.org/download/)
+- **WireGuard** - [Installation Guide](https://www.wireguard.com/install/)
+
+## 🚀 Quick Start
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/PasarGuard/node.git
+cd node
+```
+
+### 2. Configure Environment
+
+Copy the example environment file and update the values:
+
+```bash
+cp .env.example .env
+```
+
+Edit the `.env` file with your configuration:
+
+```env
+# Node Configuration
+NODE_ID=node-1
+NODE_REGION=netherlands
+NODE_IP=your_public_ip
+
+# Server Ports
+HTTP_PORT=8080
+GRPC_PORT=50051
+
+# JWT Configuration
+JWT_SECRET=your-secure-jwt-secret
+ACCESS_TOKEN_EXPIRY=1800      # 30 minutes
+REFRESH_TOKEN_EXPIRY=2592000  # 30 days
+SESSION_TOKEN_EXPIRY=10800    # 3 hours
+
+# Database (PostgreSQL)
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=postgres
+DB_PASSWORD=your-db-password
+DB_NAME=pasarguard
+
+# Redis
+REDIS_HOST=localhost
+REDIS_PORT=6379
+REDIS_PASSWORD=
+REDIS_DB=0
+```
+
+### 3. Install Dependencies
+
+```bash
+go mod download
+```
+
+### 4. Build and Run
+
+```bash
+# Build the application
+go build -o pasarguard-node cmd/node/main.go
+
+# Run the node
+./pasarguard-node
+```
+
+## 📚 API Documentation
+
+### Authentication
+
+#### Login
+```http
+POST /api/v1/auth/login
+Content-Type: application/json
+
+{
+  "username": "user@example.com",
+  "password": "securepassword"
+}
+```
+
+#### Refresh Token
+```http
+POST /api/v1/auth/refresh
+Authorization: Bearer <refresh_token>
+```
+
+### VPN Management
+
+#### Connect to VPN
+```http
+POST /api/v1/vpn/connect
+Authorization: Bearer <access_token>
+Content-Type: application/json
+
+{
+  "node_region": "netherlands",
+  "client_version": "1.0.0"
+}
+```
+
+#### Disconnect
+```http
+POST /api/v1/vpn/disconnect
+Authorization: Bearer <access_token>
+```
+
+## 🔧 Development
+
+### Building from Source
+
+```bash
+# Build for current platform
+go build -o pasarguard-node cmd/node/main.go
+
+# Cross-compile for Linux
+GOOS=linux GOARCH=amd64 go build -o bin/pasarguard-node-linux-amd64 cmd/node/main.go
+
+# Cross-compile for Windows
+GOOS=windows GOARCH=amd64 go build -o bin/pasarguard-node-windows-amd64.exe cmd/node/main.go
+```
+
+### Running Tests
+
+```bash
+# Run all tests
+go test ./... -v
+
+# Run tests with coverage
+go test -coverprofile=coverage.out ./... && go tool cover -html=coverage.out
+```
+
+## 🐳 Docker Support
+
+Build the Docker image:
+
+```bash
+docker build -t pasarguard/node .
+```
+
+Run with Docker Compose:
+
+```bash
+docker-compose up -d
+```
+
+## 🤝 Contributing
+
+Contributions are what make the open-source community such an amazing place to learn, inspire, and create. Any contributions you make are **greatly appreciated**.
+
+1. Fork the Project
+2. Create your Feature Branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your Changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the Branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## 📄 License
+
+Distributed under the MIT License. See `LICENSE` for more information.
+
+## 📞 Contact
+
+- **Email**: support@pasarguard.org
+- **Discord**: [Join our community](https://discord.gg/pasarguard)
+- **Website**: [https://pasarguard.org](https://pasarguard.org)
+
+## 🙏 Acknowledgments
+
+- [WireGuard](https://www.wireguard.com/) - Fast, modern, secure VPN tunnel
+- [Go](https://golang.org/) - The Go Programming Language
+- [Redis](https://redis.io/) - In-memory data structure store
+- [PostgreSQL](https://www.postgresql.org/) - The World's Most Advanced Open Source Relational Database
 -   [Contributors](#contributors)
 
 # Overview

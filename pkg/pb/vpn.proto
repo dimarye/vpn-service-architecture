@@ -1,0 +1,105 @@
+syntax = "proto3";
+
+package vpn;
+
+import "google/protobuf/timestamp.proto";
+
+option go_package = "github.com/your-org/vpn-service/pkg/pb;pb";
+
+// VPNService handles VPN connection management
+service VPNService {
+  // Connect establishes a new VPN session
+  rpc Connect(ConnectRequest) returns (ConnectResponse) {}
+  
+  // Disconnect terminates an active VPN session
+  rpc Disconnect(DisconnectRequest) returns (DisconnectResponse) {}
+  
+  // RefreshSession refreshes an active session
+  rpc RefreshSession(RefreshSessionRequest) returns (SessionResponse) {}
+  
+  // GetNodeInfo returns information about the VPN node
+  rpc GetNodeInfo(NodeInfoRequest) returns (NodeInfoResponse) {}
+  
+  // GetSessionInfo returns information about the current session
+  rpc GetSessionInfo(SessionInfoRequest) returns (SessionInfoResponse) {}
+}
+
+// Request/Response messages
+message ConnectRequest {
+  string access_token = 1;
+  string node_region = 2;
+  string client_version = 3;
+  string device_id = 4;
+}
+
+message ConnectResponse {
+  string session_id = 1;
+  string session_token = 2;
+  int64 expires_at = 3;
+  string node_address = 4;
+  string node_public_key = 5;
+  string wireguard_config = 6;
+}
+
+message DisconnectRequest {
+  string session_id = 1;
+  string session_token = 2;
+  string reason = 3;
+}
+
+message DisconnectResponse {
+  bool success = 1;
+  string message = 2;
+}
+
+message RefreshSessionRequest {
+  string refresh_token = 1;
+  string session_id = 2;
+  string access_token = 3;
+}
+
+message SessionResponse {
+  string session_id = 1;
+  string session_token = 2;
+  int64 expires_at = 3;
+  int64 refresh_in = 4; // seconds until refresh is needed
+}
+
+message NodeInfoRequest {
+  string node_id = 1;
+  string region = 2;
+}
+
+message NodeInfoResponse {
+  string node_id = 1;
+  string region = 2;
+  string hostname = 3;
+  string ip_address = 4;
+  int32 port = 5;
+  string public_key = 6;
+  int32 connected_clients = 7;
+  int32 max_clients = 8;
+  double load_average = 9;
+  google.protobuf.Timestamp last_updated = 10;
+}
+
+message SessionInfoRequest {
+  string session_id = 1;
+  string session_token = 2;
+}
+
+message SessionInfoResponse {
+  string session_id = 1;
+  string user_id = 2;
+  string node_id = 3;
+  string node_region = 4;
+  string client_ip = 5;
+  string client_version = 6;
+  string device_id = 7;
+  int64 connected_at = 8;
+  int64 expires_at = 9;
+  int64 bytes_up = 10;
+  int64 bytes_down = 11;
+  bool is_active = 12;
+  string status = 13; // active, expired, disconnected, banned
+}

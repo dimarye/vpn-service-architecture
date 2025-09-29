@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package billing;
+
+option go_package = "github.com/your-org/vpn-service/pkg/pb;pb";
+
+// Billing service handles subscription and payment processing
+service BillingService {
+  // CreateSubscription creates a new subscription for a user
+  rpc CreateSubscription(CreateSubscriptionRequest) returns (SubscriptionResponse) {}
+  
+  // VerifyPayment verifies a payment and returns access tokens
+  rpc VerifyPayment(VerifyPaymentRequest) returns (TokenResponse) {}
+  
+  // RefreshToken refreshes an access token
+  rpc RefreshToken(RefreshTokenRequest) returns (TokenResponse) {}
+  
+  // BanUser bans a user from the service
+  rpc BanUser(BanUserRequest) returns (BanResponse) {}
+  
+  // CheckSubscription checks the status of a user's subscription
+  rpc CheckSubscription(CheckSubscriptionRequest) returns (SubscriptionResponse) {}
+}
+
+// Request/Response messages
+message CreateSubscriptionRequest {
+  string user_id = 1;
+  string plan_id = 2;
+  string payment_method_id = 3;
+  int64 duration_days = 4; // Subscription duration in days
+}
+
+message VerifyPaymentRequest {
+  string payment_intent_id = 1;
+  string user_id = 2;
+}
+
+message RefreshTokenRequest {
+  string refresh_token = 1;
+  string user_id = 2;
+}
+
+message BanUserRequest {
+  string user_id = 1;
+  string reason = 2;
+  bool permanent = 3;
+}
+
+message CheckSubscriptionRequest {
+  string user_id = 1;
+  string access_token = 2;
+}
+
+message TokenResponse {
+  string access_token = 1;
+  string refresh_token = 2;
+  int64 expires_at = 3;
+  string token_type = 4;
+}
+
+message SubscriptionResponse {
+  string subscription_id = 1;
+  string status = 2; // active, canceled, past_due, etc.
+  int64 current_period_end = 3;
+  string plan_id = 4;
+  string user_id = 5;
+  bool is_active = 6;
+}
+
+message BanResponse {
+  bool success = 1;
+  string message = 2;
+}
